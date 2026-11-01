@@ -1,0 +1,54 @@
+<?php
+/**
+ * Product Add-ons — import and export.
+ * @author Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license MIT, see the LICENSE file
+ * @link https://github.com/smcstylus/magento2-product-addons
+ */
+/** @var \SMCstylus\ProductAddons\Block\Adminhtml\Workspace $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$e = static fn($v) => $escaper->escapeHtml((string)$v);
+$at = static fn($v) => $escaper->escapeHtmlAttr((string)$v);
+$key = $at($block->getFormKey());
+$run = $escaper->escapeUrl($block->getUrl('smcproductaddons/import/run'));
+$init = ['SMCstylus_ProductAddons/js/admin' => []];
+?>
+<div class="smcpa-form" data-mage-init="<?= $at(json_encode($init)) ?>">
+    <fieldset class="admin__fieldset">
+        <legend class="admin__legend"><span><?= $e(__('Export')) ?></span></legend>
+        <p class="smcpa-hint"><?= $e(__('A JSON file with every type and association. Products are identified by SKU and store views by code. Keep it private: it contains your business rules.')) ?></p>
+        <a class="action-default" href="<?= $escaper->escapeUrl($block->getUrl('smcproductaddons/import/export')) ?>"><span><?= $e(__('Download export')) ?></span></a>
+    </fieldset>
+
+    <fieldset class="admin__fieldset">
+        <legend class="admin__legend"><span><?= $e(__('Import a JSON export')) ?></span></legend>
+        <form class="smcpa-remote" enctype="multipart/form-data" method="post" action="<?= $run ?>">
+            <input type="hidden" name="form_key" value="<?= $key ?>">
+            <input type="hidden" name="source" value="json">
+            <p class="smcpa-hint"><?= $e(__('Up to 2 MB, 5,000 associations and 200 types. Adds missing associations; existing ones are never overwritten. Preview first: it writes nothing.')) ?></p>
+            <input type="file" name="import_file" accept=".json,application/json" required aria-label="<?= $at(__('JSON file')) ?>">
+            <div class="smcpa-actions">
+                <button type="submit" name="apply" value="0" class="action-default"><span><?= $e(__('Preview import')) ?></span></button>
+                <button type="submit" name="apply" value="1" class="action-default primary"><span><?= $e(__('Import missing associations')) ?></span></button>
+            </div>
+            <div class="smcpa-result" role="status" aria-live="polite"></div>
+        </form>
+    </fieldset>
+
+    <?php if ($block->getLegacyImport()->available()): ?>
+    <fieldset class="admin__fieldset">
+        <legend class="admin__legend"><span><?= $e(__('Import from Laconica Suppliers')) ?></span></legend>
+        <form class="smcpa-remote" method="post" action="<?= $run ?>">
+            <input type="hidden" name="form_key" value="<?= $key ?>">
+            <input type="hidden" name="source" value="legacy">
+            <p class="smcpa-hint"><?= $e(__('Shown because this store has the product fields of the Laconica Suppliers extension.')) ?> <?= $e(__('Reads the old product fields grout_id, glue_id and spray_id with their flat/corner consumption. One association per product and type; a store view gets its own row only where its value differs. The old extension, its fields and their values are never changed.')) ?></p>
+            <div class="smcpa-actions">
+                <button type="submit" name="apply" value="0" class="action-default"><span><?= $e(__('Preview import')) ?></span></button>
+                <button type="submit" name="apply" value="1" class="action-default primary"><span><?= $e(__('Import missing associations')) ?></span></button>
+            </div>
+            <div class="smcpa-result" role="status" aria-live="polite"></div>
+        </form>
+    </fieldset>
+    <?php endif ?>
+</div>

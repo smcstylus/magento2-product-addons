@@ -1,0 +1,21 @@
+/**
+ * Product Add-ons — "Product Add-ons" section of the product form.
+ * @author Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license MIT, see the LICENSE file
+ * @link https://github.com/smcstylus/magento2-product-addons
+ */
+.smcpa-pf-table { margin-bottom: 1.5rem; }
+.smcpa-pf-table td { vertical-align: middle; }
+.smcpa-pf-actions { white-space: nowrap; }
+.smcpa-pf-actions a { margin-right: 1rem; }
+.smcpa-pf-new td { background: #fffbe6; }
+.smcpa-pf-add { align-items: flex-end; display: flex; flex-wrap: wrap; gap: 8px; }
+.smcpa-pf-add .admin__field-label { display: block; margin-bottom: .5rem; padding: 0; text-align: left; width: auto; }
+.smcpa-pf-search { flex: 1 1 24rem; position: relative; }
+.smcpa-pf-results { background: #fff; border: 1px solid #adadad; list-style: none; margin: 2px 0 0; max-height: 18rem; overflow: auto; padding: 0; position: absolute; width: 100%; z-index: 10; }
+.smcpa-pf-results li { border-bottom: 1px solid #eee; cursor: pointer; padding: .5rem 1rem; }
+.smcpa-pf-results li:hover { background: #f0f0f0; }
+.smcpa-pf-results .smcpa-pf-empty { color: #777; cursor: default; }
+.smcpa-pf-add .admin__control-select { width: auto; }
+.smcpa-pf .note { color: #6b6b6b; margin-top: 1rem; }

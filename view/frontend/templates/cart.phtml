@@ -1,0 +1,59 @@
+<?php
+/**
+ * Product Add-ons — configurable product supplies.
+ * @author Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license MIT, see the LICENSE file
+ * @link https://github.com/smcstylus/magento2-product-addons
+ */
+/** @var \SMCstylus\ProductAddons\Block\Cart $block */
+
+if (!$block->config->enabled()) { return; }
+$result = $block->recommendations();
+$esc = static fn($v) => $block->escapeHtml((string)$v);
+$attr = static fn($v) => $block->escapeHtmlAttr((string)$v);
+$init = ['SMCstylus_ProductAddons/js/cart' => ['refreshUrl' => $block->getUrl('smcaddons/cart/recommendations')]];
+?>
+<link rel="stylesheet" href="<?= $block->escapeUrl($block->getViewFileUrl('SMCstylus_ProductAddons::css/addons.css')) ?>">
+<div id="smc-product-addons" data-mage-init="<?= $attr(json_encode($init)) ?>">
+<?php if ($result['items']): ?>
+<section class="smc-addons" aria-labelledby="smc-addons-title">
+    <header><p class="smc-addons-eyebrow"><?= $esc(__('RECOMMENDED FOR YOUR PROJECT')) ?></p><h2 id="smc-addons-title"><?= $esc($block->config->title()) ?></h2>
+    <p><?= $esc(__('Calculated from your cart. Quantities already added are taken into account.')) ?></p></header>
+    <form action="<?= $block->escapeUrl($block->getUrl('smcaddons/cart/add')) ?>" method="post">
+        <input name="form_key" type="hidden" value="<?= $attr($block->formKey()) ?>">
+        <div class="smc-addons-grid">
+        <?php foreach ($result['items'] as $id => $item): $product = $item['product']; $buyable = $item['available'] && $item['qty'] > 0; ?>
+            <article class="smc-addons-card">
+                <a class="smc-addons-image" href="<?= $block->escapeUrl($product->getProductUrl()) ?>"><?= $block->getImage($product, 'cart_cross_sell_products')->toHtml() ?></a>
+                <div class="smc-addons-info">
+                    <p class="smc-addons-kind"><?= $esc(__($item['label'])) ?></p>
+                    <h3><a href="<?= $block->escapeUrl($product->getProductUrl()) ?>"><?= $esc($product->getName()) ?></a></h3>
+                    <?= $block->getProductPrice($product) ?>
+                    <?php if ($item['present'] > 0): ?><p class="smc-addons-present"><?= $esc(__('%1 already in your cart', $item['present'])) ?></p><?php endif ?>
+                    <details><summary><?= $esc(__('How much do I need?')) ?></summary>
+                        <?php foreach ($item['details'] as $detail): ?><p><?= $esc($detail['source']) ?>: <?= $esc($block->formula($detail)) ?> = <?= $esc(round($detail['packs'], 4)) ?> <?= $esc(__($item['pack_label'])) ?></p><?php endforeach ?>
+                        <p><?= $esc(__('Requirements are combined, then rounded up to the sales increment.')) ?></p>
+                    </details>
+                    <?php if ($buyable): ?>
+                        <div class="smc-addons-controls">
+                            <label class="smc-addons-select"><input type="checkbox" name="selected[]" value="<?= (int)$id ?>" checked><span><?= $esc(__('Select %1', $product->getName())) ?></span></label>
+                            <label for="smc-addons-qty-<?= (int)$id ?>"><?= $esc(__('Quantity')) ?> (<?= $esc(__($item['pack_label'])) ?>)</label>
+                            <input id="smc-addons-qty-<?= (int)$id ?>" name="qty[<?= (int)$id ?>]" type="number" inputmode="decimal" min="0.000001" max="1000000" step="any" value="<?= $attr($item['qty']) ?>" required>
+                            <button type="submit" name="single" value="<?= (int)$id ?>" class="action secondary" formnovalidate><?= $esc(__('Add to cart')) ?></button>
+                        </div>
+                    <?php else: ?><p class="smc-addons-status"><?= $esc($item['qty'] <= 0 ? __('Already covered') : __('Currently unavailable')) ?></p><?php endif ?>
+                </div>
+            </article>
+        <?php endforeach ?>
+        </div>
+        <?php if (array_filter($result['items'], static fn($item) => $item['available'] && $item['qty'] > 0)): ?>
+        <footer><p><?= $esc(__('Prices shown are per sales unit. Final quantities, prices and availability are checked when adding to the cart.')) ?></p><button type="submit" class="action primary"><?= $esc(__('Add selected add-ons')) ?></button></footer>
+        <?php endif ?>
+    </form>
+    <?php if ($result['issues']): ?><p class="smc-addons-notice"><?= $esc(__('Some recommendations could not be calculated. Please contact us for advice.')) ?></p><?php endif ?>
+</section>
+<?php elseif ($result['issues']): ?>
+<p class="smc-addons-notice"><?= $esc(__('Some recommendations could not be calculated. Please contact us for advice.')) ?></p>
+<?php endif ?>
+</div>

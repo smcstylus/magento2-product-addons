@@ -1,0 +1,47 @@
+<?php
+/**
+ * Product Add-ons — test a calculation.
+ * @author Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license MIT, see the LICENSE file
+ * @link https://github.com/smcstylus/magento2-product-addons
+ */
+/** @var \SMCstylus\ProductAddons\Block\Adminhtml\Workspace $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$e = static fn($v) => $escaper->escapeHtml((string)$v);
+$at = static fn($v) => $escaper->escapeHtmlAttr((string)$v);
+$init = ['SMCstylus_ProductAddons/js/admin' => ['searchUrl' => $block->getUrl('smcproductaddons/manage/search')]];
+?>
+<form class="smcpa-form smcpa-remote" method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcproductaddons/manage/preview')) ?>"
+      data-mage-init="<?= $at(json_encode($init)) ?>">
+    <input type="hidden" name="form_key" value="<?= $at($block->getFormKey()) ?>">
+    <p class="smcpa-hint"><?= $e(__('Shows what the cart would recommend for a product and quantity, using the saved associations. No cart is changed.')) ?></p>
+    <fieldset class="admin__fieldset">
+        <div class="admin__field _required">
+            <label class="admin__field-label" for="smcpa-test-sku"><span><?= $e(__('Product')) ?></span></label>
+            <div class="admin__field-control">
+                <input type="text" id="smcpa-test-sku" name="sku" class="admin__control-text" required maxlength="128" autocomplete="off"
+                       list="smcpa-test-options" data-product-search value="<?= $at($block->getRequest()->getParam('sku', '')) ?>" placeholder="<?= $at(__('Search by name or SKU')) ?>">
+                <datalist id="smcpa-test-options"></datalist>
+            </div>
+        </div>
+        <div class="admin__field _required">
+            <label class="admin__field-label" for="smcpa-test-qty"><span><?= $e(__('Quantity')) ?></span></label>
+            <div class="admin__field-control"><input type="text" id="smcpa-test-qty" name="qty" class="admin__control-text smcpa-narrow" required value="12" inputmode="decimal"></div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label" for="smcpa-test-store"><span><?= $e(__('Store View')) ?></span></label>
+            <div class="admin__field-control">
+                <select id="smcpa-test-store" name="store_id" class="admin__control-select">
+                    <?php foreach ($block->stores() as $storeId => $label): if (!$storeId) { continue; } ?>
+                        <option value="<?= (int)$storeId ?>"><?= $e($label) ?></option>
+                    <?php endforeach ?>
+                </select>
+            </div>
+        </div>
+        <div class="admin__field">
+            <div class="admin__field-control"><button type="submit" class="action-default primary"><span><?= $e(__('Calculate')) ?></span></button></div>
+        </div>
+    </fieldset>
+    <div class="smcpa-result" role="status" aria-live="polite"></div>
+</form>

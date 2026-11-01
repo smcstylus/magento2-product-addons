@@ -1,0 +1,67 @@
+<!--
+/**
+ * Product Add-ons – product form section, see js/product-addons.js.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-product-addons
+ */
+-->
+<div class="smcpa-pf">
+    <table class="admin__table-secondary smcpa-pf-table" data-bind="visible: rows().length || added().length">
+        <thead>
+            <tr>
+                <th data-bind="text: texts.addon"></th>
+                <th data-bind="text: texts.type"></th>
+                <th data-bind="text: texts.store"></th>
+                <th data-bind="text: texts.calculation"></th>
+                <th data-bind="text: texts.enabled"></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- ko foreach: rows -->
+            <tr>
+                <td data-bind="text: addon"></td>
+                <td data-bind="text: type"></td>
+                <td data-bind="text: store"></td>
+                <td data-bind="text: calculation"></td>
+                <td><input type="checkbox" class="admin__control-checkbox" data-bind="checked: enabled, attr: {id: 'smcpa-pf-on-' + id, 'aria-label': $parent.texts.enabled}"/>
+                    <label data-bind="attr: {for: 'smcpa-pf-on-' + id}"></label></td>
+                <td class="smcpa-pf-actions">
+                    <a target="_blank" rel="noopener" data-bind="attr: {href: editUrl}, text: $parent.texts.edit"></a>
+                    <button type="button" class="action-default" data-bind="click: $parent.remove.bind($parent), text: $parent.texts.remove"></button>
+                </td>
+            </tr>
+            <!-- /ko -->
+            <!-- ko foreach: added -->
+            <tr class="smcpa-pf-new">
+                <td data-bind="text: addon"></td>
+                <td data-bind="text: type"></td>
+                <td data-bind="text: store"></td>
+                <td colspan="2" data-bind="text: $parent.texts.pending"></td>
+                <td class="smcpa-pf-actions"><button type="button" class="action-default" data-bind="click: $parent.removeAdded.bind($parent), text: $parent.texts.remove"></button></td>
+            </tr>
+            <!-- /ko -->
+        </tbody>
+    </table>
+    <p data-bind="visible: !rows().length && !added().length, text: texts.none"></p>
+
+    <div class="smcpa-pf-add">
+        <div class="smcpa-pf-search">
+            <label class="admin__field-label" data-bind="text: texts.search, attr: {for: uid + '-q'}"></label>
+            <input type="text" class="admin__control-text" autocomplete="off" data-bind="textInput: query, event: {keydown: keydown}, attr: {id: uid + '-q'}"/>
+            <ul class="smcpa-pf-results" data-bind="visible: results().length || searched()">
+                <!-- ko foreach: results -->
+                <li data-bind="click: $parent.pick.bind($parent), text: label"></li>
+                <!-- /ko -->
+                <li class="smcpa-pf-empty" data-bind="visible: searched() && !results().length, text: texts.noResults"></li>
+            </ul>
+        </div>
+        <select class="admin__control-select" data-bind="options: types, optionsText: 'label', optionsValue: 'value', value: typeId, attr: {'aria-label': texts.type}"></select>
+        <select class="admin__control-select" data-bind="options: stores, optionsText: 'label', optionsValue: 'value', value: storeId, attr: {'aria-label': texts.store}"></select>
+        <button type="button" class="action-default" data-bind="click: add, enable: picked, text: texts.add"></button>
+    </div>
+    <p class="note" data-bind="text: texts.hint"></p>
+</div>

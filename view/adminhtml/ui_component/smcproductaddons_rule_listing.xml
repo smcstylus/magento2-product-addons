@@ -1,0 +1,176 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Product Add-ons — associations grid.
+ * @author Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license MIT, see the LICENSE file
+ * @link https://github.com/smcstylus/magento2-product-addons
+ */
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">smcproductaddons_rule_listing.smcproductaddons_rule_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="add">
+                <url path="*/*/edit"/>
+                <class>primary</class>
+                <label translate="true">Add association</label>
+            </button>
+            <button name="test">
+                <url path="*/*/test"/>
+                <label translate="true">Test calculation</label>
+            </button>
+        </buttons>
+        <spinner>smcproductaddons_rule_columns</spinner>
+        <deps>
+            <dep>smcproductaddons_rule_listing.smcproductaddons_rule_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="smcproductaddons_rule_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">rule_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>SMCstylus_ProductAddons::view</aclResource>
+        <dataProvider class="SMCstylus\ProductAddons\Ui\DataProvider\RuleDataProvider" name="smcproductaddons_rule_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>rule_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filterSearch name="fulltext"/>
+        <filters name="listing_filters"/>
+        <massaction name="listing_massaction">
+            <action name="enable">
+                <settings>
+                    <url path="smcproductaddons/manage/massStatus/enabled/1"/>
+                    <type>enable</type>
+                    <label translate="true">Enable</label>
+                </settings>
+            </action>
+            <action name="disable">
+                <settings>
+                    <url path="smcproductaddons/manage/massStatus/enabled/0"/>
+                    <type>disable</type>
+                    <label translate="true">Disable</label>
+                </settings>
+            </action>
+            <action name="delete">
+                <settings>
+                    <url path="smcproductaddons/manage/massDelete"/>
+                    <type>delete</type>
+                    <label translate="true">Delete</label>
+                    <confirm>
+                        <title translate="true">Delete associations</title>
+                        <message translate="true">Delete the selected associations? Store overrides fall back to All Store Views.</message>
+                    </confirm>
+                </settings>
+            </action>
+        </massaction>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="smcproductaddons_rule_columns">
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>rule_id</indexField>
+            </settings>
+        </selectionsColumn>
+        <column name="rule_id">
+            <settings>
+                <label translate="true">ID</label>
+                <sorting>desc</sorting>
+            </settings>
+        </column>
+        <column name="source_sku">
+            <settings>
+                <label translate="true">Product SKU</label>
+                <filter>text</filter>
+            </settings>
+        </column>
+        <column name="source_name">
+            <settings>
+                <label translate="true">Product</label>
+                <filter>text</filter>
+            </settings>
+        </column>
+        <column name="type_id" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options class="SMCstylus\ProductAddons\Model\Source\Type"/>
+                <dataType>select</dataType>
+                <filter>select</filter>
+                <label translate="true">Type</label>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+        <column name="addon_sku">
+            <settings>
+                <label translate="true">Add-on SKU</label>
+                <filter>text</filter>
+            </settings>
+        </column>
+        <column name="addon_name">
+            <settings>
+                <label translate="true">Add-on</label>
+                <filter>text</filter>
+            </settings>
+        </column>
+        <column name="store_id" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options class="SMCstylus\ProductAddons\Model\Source\Store"/>
+                <dataType>select</dataType>
+                <filter>select</filter>
+                <label translate="true">Store View</label>
+            </settings>
+        </column>
+        <column name="method" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options class="SMCstylus\ProductAddons\Model\Source\Method"/>
+                <dataType>select</dataType>
+                <filter>select</filter>
+                <label translate="true">Calculation</label>
+            </settings>
+        </column>
+        <column name="calculation">
+            <settings>
+                <label translate="true">Formula</label>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+        <column name="enabled" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options>
+                    <option name="enabled" xsi:type="array">
+                        <item name="value" xsi:type="string">1</item>
+                        <item name="label" xsi:type="string" translate="true">Enabled</item>
+                    </option>
+                    <option name="disabled" xsi:type="array">
+                        <item name="value" xsi:type="string">0</item>
+                        <item name="label" xsi:type="string" translate="true">Disabled</item>
+                    </option>
+                </options>
+                <dataType>select</dataType>
+                <filter>select</filter>
+                <label translate="true">Status</label>
+            </settings>
+        </column>
+        <actionsColumn name="actions" class="SMCstylus\ProductAddons\Ui\Component\Listing\Column\Actions">
+            <settings>
+                <indexField>rule_id</indexField>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

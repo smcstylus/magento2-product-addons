@@ -1,0 +1,49 @@
+<?php
+/**
+ * Product Add-ons — add-on types.
+ * @author Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license MIT, see the LICENSE file
+ * @link https://github.com/smcstylus/magento2-product-addons
+ */
+/** @var \SMCstylus\ProductAddons\Block\Adminhtml\Workspace $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$e = static fn($v) => $escaper->escapeHtml((string)$v);
+$at = static fn($v) => $escaper->escapeHtmlAttr((string)$v);
+$key = $at($block->getFormKey());
+$action = $escaper->escapeUrl($block->getUrl('smcproductaddons/type/save'));
+$counts = $block->repository->db()->fetchPairs($block->repository->db()->select()
+    ->from($block->repository->table('rule'), ['type_id', new \Zend_Db_Expr('COUNT(*)')])->group('type_id'));
+?>
+<div class="smcpa-form">
+    <p class="smcpa-hint"><?= $e(__('Types group the add-ons, for example adhesive, grout or protective treatment. Disabling a type hides all its associations without deleting them.')) ?></p>
+    <table class="data-grid smcpa-table">
+        <thead><tr>
+            <th class="data-grid-th"><?= $e(__('Name')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Sort order')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Enabled')) ?></th>
+            <th class="data-grid-th"><?= $e(__('Associations')) ?></th>
+            <th class="data-grid-th"></th>
+        </tr></thead>
+        <tbody>
+        <?php foreach (array_merge($block->repository->types(), [['type_id' => 0, 'label' => '', 'sort_order' => 0, 'enabled' => 1]]) as $type):
+            $formId = 'smcpa-type-' . (int)$type['type_id']; ?>
+            <tr>
+                <td>
+                    <form id="<?= $at($formId) ?>" method="post" action="<?= $action ?>">
+                        <input type="hidden" name="form_key" value="<?= $key ?>">
+                        <input type="hidden" name="type_id" value="<?= (int)$type['type_id'] ?>">
+                    </form>
+                    <input form="<?= $at($formId) ?>" name="label" class="admin__control-text" required maxlength="80" value="<?= $at($type['label']) ?>"
+                           aria-label="<?= $at(__('Name')) ?>" placeholder="<?= $at($type['type_id'] ? '' : __('New type name')) ?>">
+                </td>
+                <td><input form="<?= $at($formId) ?>" name="sort_order" type="number" min="0" max="9999" class="admin__control-text smcpa-narrow" value="<?= (int)$type['sort_order'] ?>" aria-label="<?= $at(__('Sort order')) ?>"></td>
+                <td><input form="<?= $at($formId) ?>" name="enabled" type="checkbox" value="1" class="admin__control-checkbox" id="<?= $at($formId) ?>-on"<?= $type['enabled'] ? ' checked' : '' ?>>
+                    <label for="<?= $at($formId) ?>-on"><span class="smcpa-sr"><?= $e(__('Enabled')) ?></span></label></td>
+                <td><?= $type['type_id'] ? (int)($counts[$type['type_id']] ?? 0) : '' ?></td>
+                <td><button form="<?= $at($formId) ?>" type="submit" class="action-default<?= $type['type_id'] ? '' : ' primary' ?>"><span><?= $e($type['type_id'] ? __('Save') : __('Add type')) ?></span></button></td>
+            </tr>
+        <?php endforeach ?>
+        </tbody>
+    </table>
+</div>

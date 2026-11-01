@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Product Add-ons — configurable product supplies.
+ * @author Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license MIT, see the LICENSE file
+ * @link https://github.com/smcstylus/magento2-product-addons
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd"><acl><resources><resource id="Magento_Backend::admin"><resource id="SMCstylus_MainCore::root"><resource id="SMCstylus_ProductAddons::root" title="Product Add-ons" sortOrder="310"><resource id="SMCstylus_ProductAddons::view" title="View associations"/><resource id="SMCstylus_ProductAddons::edit" title="Edit associations"/><resource id="SMCstylus_ProductAddons::types" title="Manage types"/><resource id="SMCstylus_ProductAddons::import" title="Import and export"/><resource id="SMCstylus_ProductAddons::config" title="Settings"/><resource id="SMCstylus_ProductAddons::help" title="Help"/><resource id="SMCstylus_ProductAddons::about" title="About"/></resource></resource></resource></resources></acl></config>

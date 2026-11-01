@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Product Add-ons — configurable product supplies.
+ * @author Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license MIT, see the LICENSE file
+ * @link https://github.com/smcstylus/magento2-product-addons
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="smcstylus_product_addon_type" resource="default" engine="innodb" comment="Product Add-on Types">
+        <column xsi:type="int" name="type_id" unsigned="true" nullable="false" identity="true" comment="Type ID"/>
+        <column xsi:type="varchar" name="label" length="80" nullable="false" comment="Display Label"/>
+        <column xsi:type="varchar" name="code" length="64" nullable="false" comment="Stable Type Code"/>
+        <column xsi:type="smallint" name="enabled" unsigned="true" nullable="false" default="1" comment="Enabled"/>
+        <column xsi:type="int" name="sort_order" unsigned="true" nullable="false" default="0" comment="Display Order"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="type_id"/></constraint>
+        <constraint xsi:type="unique" referenceId="SMC_PRODUCT_ADDON_TYPE_CODE"><column name="code"/></constraint>
+    </table>
+    <table name="smcstylus_product_addon_rule" resource="default" engine="innodb" comment="Product Add-on Associations">
+        <column xsi:type="int" name="rule_id" unsigned="true" nullable="false" identity="true" comment="Row ID"/>
+        <column xsi:type="varchar" name="rule_key" length="64" nullable="false" comment="Stable Association Key"/>
+        <column xsi:type="int" name="source_product_id" unsigned="true" nullable="false" comment="Source Product"/>
+        <column xsi:type="int" name="addon_product_id" unsigned="true" nullable="false" comment="Add-on Product"/>
+        <column xsi:type="int" name="type_id" unsigned="true" nullable="false" comment="Add-on Type"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store View"/>
+        <column xsi:type="smallint" name="enabled" unsigned="true" nullable="false" default="1" comment="Enabled"/>
+        <column xsi:type="int" name="sort_order" unsigned="true" nullable="false" default="0" comment="Display Order"/>
+        <column xsi:type="varchar" name="label" length="80" nullable="false" default="" comment="Optional Store Label"/>
+        <column xsi:type="varchar" name="method" length="16" nullable="false" default="consumption" comment="Calculation Method"/>
+        <column xsi:type="decimal" name="amount" precision="18" scale="6" nullable="false" default="1" comment="amount"/>
+        <column xsi:type="decimal" name="pack_size" precision="18" scale="6" nullable="false" default="1" comment="pack_size"/>
+        <column xsi:type="decimal" name="factor" precision="18" scale="6" nullable="false" default="1" comment="factor"/>
+        <column xsi:type="varchar" name="amount_attribute" length="64" nullable="false" default="" comment="amount_attribute"/>
+        <column xsi:type="varchar" name="fallback_attribute" length="64" nullable="false" default="" comment="fallback_attribute"/>
+        <column xsi:type="varchar" name="pack_attribute" length="64" nullable="false" default="" comment="pack_attribute"/>
+        <column xsi:type="varchar" name="factor_attribute" length="64" nullable="false" default="" comment="factor_attribute"/>
+        <column xsi:type="varchar" name="basis_unit" length="40" nullable="false" default="unit" comment="Basis Unit"/>
+        <column xsi:type="varchar" name="content_unit" length="40" nullable="false" default="unit" comment="Content Unit"/>
+        <column xsi:type="varchar" name="pack_label" length="40" nullable="false" default="pack" comment="Sales Unit"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="rule_id"/></constraint>
+        <constraint xsi:type="unique" referenceId="SMC_PRODUCT_ADDON_KEY_STORE"><column name="rule_key"/><column name="store_id"/></constraint>
+        <constraint xsi:type="unique" referenceId="SMC_PRODUCT_ADDON_RELATION_STORE"><column name="source_product_id"/><column name="addon_product_id"/><column name="type_id"/><column name="store_id"/></constraint>
+        <constraint xsi:type="foreign" referenceId="SMC_PRODUCT_ADDON_SOURCE" table="smcstylus_product_addon_rule" column="source_product_id" referenceTable="catalog_product_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="SMC_PRODUCT_ADDON_TARGET" table="smcstylus_product_addon_rule" column="addon_product_id" referenceTable="catalog_product_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="SMC_PRODUCT_ADDON_TYPE" table="smcstylus_product_addon_rule" column="type_id" referenceTable="smcstylus_product_addon_type" referenceColumn="type_id" onDelete="NO ACTION"/>
+        <constraint xsi:type="foreign" referenceId="SMC_PRODUCT_ADDON_STORE" table="smcstylus_product_addon_rule" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="SMC_PRODUCT_ADDON_SOURCE_STORE" indexType="btree"><column name="source_product_id"/><column name="store_id"/></index>
+    </table>
+</schema>

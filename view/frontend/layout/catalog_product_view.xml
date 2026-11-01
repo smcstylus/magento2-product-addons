@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Product Add-ons — configurable product supplies.
+ * @author Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license MIT, see the LICENSE file
+ * @link https://github.com/smcstylus/magento2-product-addons
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="product.info.details">
+            <block class="SMCstylus\ProductAddons\Block\Product" name="smc.product.addons" template="SMCstylus_ProductAddons::product.phtml" group="detailed_info">
+                <arguments><argument name="title" xsi:type="string" translate="true">Product add-ons</argument><argument name="sort_order" xsi:type="number">35</argument></arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

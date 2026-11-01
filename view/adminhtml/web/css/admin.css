@@ -1,0 +1,25 @@
+/**
+ * Product Add-ons — admin pages. Native Magento admin styles first; only spacing and small helpers here.
+ * @author Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license MIT, see the LICENSE file
+ * @link https://github.com/smcstylus/magento2-product-addons
+ */
+.smcpa-form { max-width: 960px; }
+.smcpa-bar { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 16px; }
+.smcpa-bar .back { margin-right: auto; }
+.smcpa-hint { color: #6b6b6b; margin: 0 0 12px; max-width: 760px; }
+.smcpa-form > .admin__fieldset { margin-bottom: 32px; }
+.smcpa-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.smcpa-narrow { max-width: 10rem; }
+.smcpa-table td, .smcpa-table th { vertical-align: middle; }
+.smcpa-scopes { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-top: 7px; }
+.smcpa-scopes .is-current { color: #303030; font-weight: 600; text-decoration: none; }
+.smcpa-result:not(:empty) { background: #f8f8f8; border-left: 3px solid #007bdb; margin-top: 16px; padding: 12px 16px; }
+.smcpa-result .smcpa-table { margin-top: 8px; }
+.smcpa-warning { color: #b30000; }
+.smcpa-sr { border: 0; clip: rect(0, 0, 0, 0); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; white-space: nowrap; width: 1px; }
+@media (max-width: 767px) {
+    .smcpa-bar { flex-wrap: wrap; }
+    .smcpa-form .admin__field { display: block; }
+}

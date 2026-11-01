@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Product Add-ons — configurable product supplies.
+ * @author Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license MIT, see the LICENSE file
+ * @link https://github.com/smcstylus/magento2-product-addons
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_ProductAddons::section" title="Product Add-ons" translate="title" module="SMCstylus_ProductAddons" parent="SMCstylus_MainCore::root" sortOrder="310" resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_ProductAddons::view" title="Associations" translate="title" module="SMCstylus_ProductAddons" parent="SMCstylus_ProductAddons::section" action="smcproductaddons/manage/index" sortOrder="10" resource="SMCstylus_ProductAddons::view"/>
+        <add id="SMCstylus_ProductAddons::types" title="Add-on types" translate="title" module="SMCstylus_ProductAddons" parent="SMCstylus_ProductAddons::section" action="smcproductaddons/type/index" sortOrder="20" resource="SMCstylus_ProductAddons::types"/>
+        <add id="SMCstylus_ProductAddons::import" title="Import / Export" translate="title" module="SMCstylus_ProductAddons" parent="SMCstylus_ProductAddons::section" action="smcproductaddons/import/index" sortOrder="30" resource="SMCstylus_ProductAddons::import"/>
+        <add id="SMCstylus_ProductAddons::test" title="Test calculation" translate="title" module="SMCstylus_ProductAddons" parent="SMCstylus_ProductAddons::section" action="smcproductaddons/manage/test" sortOrder="40" resource="SMCstylus_ProductAddons::view"/>
+        <add id="SMCstylus_ProductAddons::config" title="Settings" translate="title" module="SMCstylus_ProductAddons" parent="SMCstylus_ProductAddons::section" action="adminhtml/system_config/edit/section/smc_product_addons" sortOrder="50" resource="SMCstylus_ProductAddons::config"/>
+        <add id="SMCstylus_ProductAddons::help" title="Help" translate="title" module="SMCstylus_ProductAddons" parent="SMCstylus_ProductAddons::section" action="smcproductaddons/help/index" sortOrder="60" resource="SMCstylus_ProductAddons::help"/>
+        <add id="SMCstylus_ProductAddons::about" title="About" translate="title" module="SMCstylus_ProductAddons" parent="SMCstylus_ProductAddons::section" action="smcproductaddons/about/index" sortOrder="70" resource="SMCstylus_ProductAddons::about"/>
+    </menu>
+</config>

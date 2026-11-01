@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Product Add-ons — configurable product supplies.
+ * @author Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license MIT, see the LICENSE file
+ * @link https://github.com/smcstylus/magento2-product-addons
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd"><system><section id="smc_product_addons" translate="label" sortOrder="310" showInDefault="1" showInWebsite="1" showInStore="1"><label>Product Add-ons</label><tab>smcstylus</tab><resource>SMCstylus_ProductAddons::config</resource><group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1"><label>General</label><field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1"><label>Enable Product Add-ons</label><source_model>Magento\Config\Model\Config\Source\Yesno</source_model><comment>Enable only after importing and testing the associations. Existing catalog attributes are preserved.</comment></field><field id="title" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1"><label>Cart heading</label><comment>Leave empty to use the translated default heading.</comment><validate>maximum-length-120</validate></field></group></section></system></config>

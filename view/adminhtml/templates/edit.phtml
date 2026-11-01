@@ -1,0 +1,174 @@
+<?php
+/**
+ * Product Add-ons — association form.
+ * @author Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license MIT, see the LICENSE file
+ * @link https://github.com/smcstylus/magento2-product-addons
+ */
+/** @var \SMCstylus\ProductAddons\Block\Adminhtml\Workspace $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$e = static fn($v) => $escaper->escapeHtml((string)$v);
+$at = static fn($v) => $escaper->escapeHtmlAttr((string)$v);
+$form = $block->form();
+$id = (int)$form['rule_id'];
+$canEdit = $block->allowed('edit');
+$stores = $block->stores();
+$attributes = $block->ruleValidator->attributes();
+$types = $block->repository->types();
+$scopes = $block->scopes($form);
+$disabled = $canEdit ? '' : ' disabled';
+$init = ['SMCstylus_ProductAddons/js/admin' => ['searchUrl' => $block->getUrl('smcproductaddons/manage/search')]];
+
+$text = static function (string $name, string $label, string $note = '', bool $required = false) use ($form, $e, $at, $disabled) {
+    $fieldId = 'smcpa-' . $name; ?>
+    <div class="admin__field<?= $required ? ' _required' : '' ?>">
+        <label class="admin__field-label" for="<?= $at($fieldId) ?>"><span><?= $e(__($label)) ?></span></label>
+        <div class="admin__field-control">
+            <input type="text" id="<?= $at($fieldId) ?>" name="<?= $at($name) ?>" class="admin__control-text" value="<?= $at($form[$name] ?? '') ?>"<?= $required ? ' required' : '' ?><?= $disabled ?>>
+            <?php if ($note !== ''): ?><div class="admin__field-note"><?= $e(__($note)) ?></div><?php endif ?>
+        </div>
+    </div>
+<?php };
+$attribute = static function (string $name, string $label) use ($form, $attributes, $e, $at, $disabled) { ?>
+    <div class="admin__field">
+        <label class="admin__field-label" for="smcpa-<?= $at($name) ?>"><span><?= $e(__($label)) ?></span></label>
+        <div class="admin__field-control">
+            <select id="smcpa-<?= $at($name) ?>" name="<?= $at($name) ?>" class="admin__control-select"<?= $disabled ?>>
+                <option value=""><?= $e(__('Use the entered value')) ?></option>
+                <?php foreach ($attributes as $code => $attrLabel): ?>
+                    <option value="<?= $at($code) ?>"<?= ($form[$name] ?? '') === $code ? ' selected' : '' ?>><?= $e($attrLabel . ' [' . $code . ']') ?></option>
+                <?php endforeach ?>
+            </select>
+        </div>
+    </div>
+<?php };
+?>
+<form id="smcpa-form" class="smcpa-form" method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcproductaddons/manage/save')) ?>"
+      data-mage-init="<?= $at(json_encode($init)) ?>">
+    <input type="hidden" name="form_key" value="<?= $at($block->getFormKey()) ?>">
+    <input type="hidden" name="rule_id" value="<?= $id ?>">
+    <div class="smcpa-bar">
+        <a class="action-default back" href="<?= $escaper->escapeUrl($block->getUrl('smcproductaddons/manage/index')) ?>"><span><?= $e(__('Back')) ?></span></a>
+        <?php if ($id && $canEdit): ?>
+            <button type="submit" class="action-default delete smcpa-confirm" form="smcpa-delete"><span><?= $e(__('Delete')) ?></span></button>
+        <?php endif ?>
+        <?php if ($canEdit): ?>
+            <button type="submit" class="action-default primary"><span><?= $e(__('Save')) ?></span></button>
+        <?php endif ?>
+    </div>
+    <?php if (!$canEdit): ?>
+        <div class="message message-notice"><?= $e(__('Your role can view these associations but cannot change them.')) ?></div>
+    <?php endif ?>
+
+    <fieldset class="admin__fieldset">
+        <legend class="admin__legend"><span><?= $e(__('Association')) ?></span></legend>
+        <div class="admin__field">
+            <label class="admin__field-label" for="smcpa-enabled"><span><?= $e(__('Enabled')) ?></span></label>
+            <div class="admin__field-control">
+                <div class="admin__actions-switch">
+                    <input type="checkbox" class="admin__actions-switch-checkbox" id="smcpa-enabled" name="enabled" value="1"<?= $form['enabled'] ? ' checked' : '' ?><?= $disabled ?>>
+                    <label class="admin__actions-switch-label" for="smcpa-enabled"><span class="admin__actions-switch-text" data-text-on="<?= $at(__('Yes')) ?>" data-text-off="<?= $at(__('No')) ?>"></span></label>
+                </div>
+            </div>
+        </div>
+        <div class="admin__field _required">
+            <label class="admin__field-label" for="smcpa-source"><span><?= $e(__('Product')) ?></span></label>
+            <div class="admin__field-control">
+                <input type="text" id="smcpa-source" name="source_sku" class="admin__control-text" required maxlength="128" autocomplete="off"
+                       list="smcpa-source-options" data-product-search value="<?= $at($form['source_sku'] ?? '') ?>" placeholder="<?= $at(__('Search by name or SKU')) ?>"<?= $disabled ?>>
+                <datalist id="smcpa-source-options"></datalist>
+                <div class="admin__field-note"><?= $e(__('The product that recommends the add-on, for example a tile.')) ?></div>
+            </div>
+        </div>
+        <?php if (!$id && $canEdit): ?>
+            <div class="admin__field">
+                <label class="admin__field-label" for="smcpa-bulk"><span><?= $e(__('Or several products')) ?></span></label>
+                <div class="admin__field-control">
+                    <textarea id="smcpa-bulk" name="bulk_skus" rows="4" class="admin__control-textarea"><?= $e($form['bulk_skus'] ?? '') ?></textarea>
+                    <div class="admin__field-note"><?= $e(__('Source SKUs, one per line (up to 100). Replaces the single product above.')) ?></div>
+                </div>
+            </div>
+        <?php endif ?>
+        <div class="admin__field _required">
+            <label class="admin__field-label" for="smcpa-addon"><span><?= $e(__('Add-on product')) ?></span></label>
+            <div class="admin__field-control">
+                <input type="text" id="smcpa-addon" name="addon_sku" class="admin__control-text" required maxlength="128" autocomplete="off"
+                       list="smcpa-addon-options" data-product-search value="<?= $at($form['addon_sku'] ?? '') ?>" placeholder="<?= $at(__('Search by name or SKU')) ?>"<?= $disabled ?>>
+                <datalist id="smcpa-addon-options"></datalist>
+                <div class="admin__field-note"><?= $e(__('A simple or virtual product without required options, for example an adhesive.')) ?></div>
+            </div>
+        </div>
+        <div class="admin__field _required">
+            <label class="admin__field-label" for="smcpa-type"><span><?= $e(__('Add-on type')) ?></span></label>
+            <div class="admin__field-control">
+                <select id="smcpa-type" name="type_id" class="admin__control-select" required<?= $disabled ?>>
+                    <option value=""><?= $e(__('Choose a type')) ?></option>
+                    <?php foreach ($types as $type): ?>
+                        <option value="<?= (int)$type['type_id'] ?>"<?= (int)$form['type_id'] === (int)$type['type_id'] ? ' selected' : '' ?>><?= $e($type['label']) ?></option>
+                    <?php endforeach ?>
+                </select>
+            </div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label" for="smcpa-store"><span><?= $e(__('Store View')) ?></span></label>
+            <div class="admin__field-control">
+                <select id="smcpa-store" name="store_id" class="admin__control-select"<?= $disabled ?>>
+                    <?php foreach ($stores as $storeId => $storeLabel): ?>
+                        <option value="<?= (int)$storeId ?>"<?= (int)$form['store_id'] === $storeId ? ' selected' : '' ?>><?= $e($storeLabel) ?></option>
+                    <?php endforeach ?>
+                </select>
+                <div class="admin__field-note"><?= $e(__('All Store Views is the default. Choosing one store view on an existing association saves an override for that store only.')) ?></div>
+            </div>
+        </div>
+        <?php if (count($scopes) > 1): ?>
+            <div class="admin__field">
+                <span class="admin__field-label"><span><?= $e(__('Defined for')) ?></span></span>
+                <div class="admin__field-control smcpa-scopes">
+                    <?php foreach ($scopes as $scope): ?>
+                        <a href="<?= $escaper->escapeUrl($block->getUrl('smcproductaddons/manage/edit', ['id' => $scope['rule_id']])) ?>"
+                           class="<?= (int)$scope['rule_id'] === $id ? 'is-current' : '' ?>"><?= $e(($stores[(int)$scope['store_id']] ?? $scope['store_id']) . ($scope['enabled'] ? '' : ' (' . __('Disabled') . ')')) ?></a>
+                    <?php endforeach ?>
+                </div>
+            </div>
+        <?php endif ?>
+        <?php $text('label', 'Label', 'Optional. Replaces the type name on the storefront for this association.'); ?>
+        <?php $text('sort_order', 'Sort order'); ?>
+    </fieldset>
+
+    <fieldset class="admin__fieldset">
+        <legend class="admin__legend"><span><?= $e(__('Quantity calculation')) ?></span></legend>
+        <div class="admin__field">
+            <label class="admin__field-label" for="smcpa-method"><span><?= $e(__('Method')) ?></span></label>
+            <div class="admin__field-control">
+                <select id="smcpa-method" name="method" class="admin__control-select"<?= $disabled ?>>
+                    <?php foreach ($block->methodSource->toOptionArray() as $option): ?>
+                        <option value="<?= $at($option['value']) ?>"<?= $form['method'] === $option['value'] ? ' selected' : '' ?>><?= $e($option['label']) ?></option>
+                    <?php endforeach ?>
+                </select>
+                <div class="admin__field-note"><?= $e(__('Consumption: quantity × factor × consumption ÷ pack content. Coverage: quantity × factor ÷ coverage. Fixed: one requirement per association in the cart.')) ?></div>
+            </div>
+        </div>
+        <?php $text('amount', 'Consumption, coverage or fixed quantity', '', true); ?>
+        <?php $attribute('amount_attribute', 'Read it from a product attribute'); ?>
+        <?php $attribute('fallback_attribute', 'Fallback attribute when empty or zero'); ?>
+        <?php $text('pack_size', 'Content of one add-on pack'); ?>
+        <?php $attribute('pack_attribute', 'Read pack content from an add-on attribute'); ?>
+        <?php $text('factor', 'Conversion factor'); ?>
+        <?php $attribute('factor_attribute', 'Read the factor from a product attribute'); ?>
+    </fieldset>
+
+    <fieldset class="admin__fieldset">
+        <legend class="admin__legend"><span><?= $e(__('Units shown to customers')) ?></span></legend>
+        <?php $text('basis_unit', 'Product unit', 'box, m², piece…', true); ?>
+        <?php $text('content_unit', 'Content unit', 'kg, l, piece…', true); ?>
+        <?php $text('pack_label', 'Sales unit', 'bag, bottle, pack…', true); ?>
+    </fieldset>
+</form>
+<?php if ($id && $canEdit): ?>
+    <form id="smcpa-delete" method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcproductaddons/manage/delete')) ?>"
+          data-confirm="<?= $at(__('Delete this association? A store override falls back to All Store Views.')) ?>">
+        <input type="hidden" name="form_key" value="<?= $at($block->getFormKey()) ?>">
+        <input type="hidden" name="rule_id" value="<?= $id ?>">
+    </form>
+<?php endif ?>

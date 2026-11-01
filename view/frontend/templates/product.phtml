@@ -1,0 +1,34 @@
+<?php
+/**
+ * Product Add-ons — configurable product supplies.
+ * @author Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license MIT, see the LICENSE file
+ * @link https://github.com/smcstylus/magento2-product-addons
+ */
+/** @var \SMCstylus\ProductAddons\Block\Product $block */
+
+$items = $block->items();
+$esc = static fn($v) => $block->escapeHtml((string)$v);
+?>
+<?php if ($items): ?>
+<link rel="stylesheet" href="<?= $block->escapeUrl($block->getViewFileUrl('SMCstylus_ProductAddons::css/addons.css')) ?>">
+<section class="smc-addons-sheet" aria-label="<?= $block->escapeHtmlAttr(__('Supplies and average usage')) ?>">
+    <h3><?= $esc(__('Supplies and average usage')) ?></h3>
+    <div class="smc-addons-table"><table>
+        <thead><tr><th scope="col"><?= $esc(__('Product')) ?></th><th scope="col"><?= $esc(__('Average usage')) ?></th><th scope="col"><?= $esc(__('Pack content')) ?></th></tr></thead>
+        <tbody><?php foreach ($items as $item): foreach ($item['details'] as $detail): ?>
+            <tr><th scope="row"><a href="<?= $block->escapeUrl($item['product']->getProductUrl()) ?>"><?= $esc($item['product']->getName()) ?></a><small><?= $esc(__($item['label'])) ?></small></th>
+                <td><?php if ($detail['method'] === 'consumption'): ?>
+                    <?= $esc($detail['amount']) ?> <?= $esc(__($detail['content_unit'])) ?> / <?= $esc(__($detail['basis_unit'])) ?>
+                <?php elseif ($detail['method'] === 'coverage'): ?>
+                    1 <?= $esc(__($item['pack_label'])) ?> / <?= $esc($detail['amount']) ?> <?= $esc(__($detail['basis_unit'])) ?>
+                <?php else: ?><?= $esc(__('Fixed quantity: %1', $detail['amount'])) ?> <?= $esc(__($item['pack_label'])) ?><?php endif ?>
+                <?php if ($detail['factor'] !== 1.0 && $detail['method'] !== 'fixed'): ?><small><?= $esc(__('Conversion factor: %1', $detail['factor'])) ?></small><?php endif ?></td>
+                <td><?= $detail['method'] === 'consumption' ? $esc($detail['pack_size']) . ' ' . $esc(__($detail['content_unit'])) : '—' ?></td>
+            </tr>
+        <?php endforeach; endforeach ?></tbody>
+    </table></div>
+    <p><?= $esc(__('Indicative consumption. The cart combines requirements and rounds quantities to complete sales units.')) ?></p>
+</section>
+<?php endif ?>

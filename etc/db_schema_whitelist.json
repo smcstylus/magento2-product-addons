@@ -1,0 +1,51 @@
+{
+    "smcstylus_product_addon_type": {
+        "column": {
+            "type_id": true,
+            "label": true,
+            "code": true,
+            "enabled": true,
+            "sort_order": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_PRODUCT_ADDON_TYPE_CODE": true
+        }
+    },
+    "smcstylus_product_addon_rule": {
+        "column": {
+            "rule_id": true,
+            "rule_key": true,
+            "source_product_id": true,
+            "addon_product_id": true,
+            "type_id": true,
+            "store_id": true,
+            "enabled": true,
+            "sort_order": true,
+            "label": true,
+            "method": true,
+            "amount": true,
+            "pack_size": true,
+            "factor": true,
+            "amount_attribute": true,
+            "fallback_attribute": true,
+            "pack_attribute": true,
+            "factor_attribute": true,
+            "basis_unit": true,
+            "content_unit": true,
+            "pack_label": true
+        },
+        "index": {
+            "SMCSTYLUS_PRODUCT_ADDON_RULE_SOURCE_PRODUCT_ID_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_PRODUCT_ADDON_RULE_RULE_KEY_STORE_ID": true,
+            "UNQ_1BFF82B42D8C3BCC695CF96868893C34": true,
+            "SMCSTYLUS_PRD_ADDON_RULE_SOURCE_PRD_ID_CAT_PRD_ENTT_ENTT_ID": true,
+            "SMCSTYLUS_PRD_ADDON_RULE_ADDON_PRD_ID_CAT_PRD_ENTT_ENTT_ID": true,
+            "FK_BC7A294CBAE0F0BF86BD7E4A0B1FE3B9": true,
+            "SMCSTYLUS_PRODUCT_ADDON_RULE_STORE_ID_STORE_STORE_ID": true
+        }
+    }
+}
