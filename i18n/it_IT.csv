@@ -134,6 +134,7 @@
 "Required: ","Necessario: "
 "Requirements are combined, then rounded up to the sales increment.","I fabbisogni vengono combinati e arrotondati al multiplo di vendita superiore."
 "Requirements for the same add-on are added together before rounding. Quantities already in the cart are subtracted. Sales increments and minimum order quantities are respected; Magento performs the final stock, quantity and price checks.","I fabbisogni dello stesso accessorio vengono sommati prima dell’arrotondamento. Si sottraggono le quantità già nel carrello. Sono rispettati multipli di vendita e quantità minime; Magento verifica infine scorte, quantità e prezzo."
+"SMCstylus Tools – Product Add-ons","SMCstylus Tools – Product Add-ons"
 "Safe migration and portable exports","Migrazione sicura ed esportazioni portabili"
 "Sales unit (bag, bottle, pack...)","Unità di vendita (sacco, flacone, confezione...)"
 "Save","Salva"

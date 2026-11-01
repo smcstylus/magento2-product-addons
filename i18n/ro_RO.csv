@@ -134,6 +134,7 @@
 "Required: ","Necesar: "
 "Requirements are combined, then rounded up to the sales increment.","Necesarul este cumulat, apoi rotunjit în sus la multiplu de vânzare."
 "Requirements for the same add-on are added together before rounding. Quantities already in the cart are subtracted. Sales increments and minimum order quantities are respected; Magento performs the final stock, quantity and price checks.","Necesarul aceluiași accesoriu se cumulează înainte de rotunjire. Cantitățile deja în coș se scad. Se respectă multiplii de vânzare și cantitățile minime; Magento verifică la final stocul, cantitatea și prețul."
+"SMCstylus Tools – Product Add-ons","SMCstylus Tools – Product Add-ons"
 "Safe migration and portable exports","Migrare sigură și exporturi portabile"
 "Sales unit (bag, bottle, pack...)","Unitate de vânzare (sac, flacon, pachet...)"
 "Save","Salvează"

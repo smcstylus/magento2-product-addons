@@ -46,7 +46,7 @@ class Addons extends \Magento\Catalog\Ui\DataProvider\Product\Form\Modifier\Abst
         }
         $meta['smc_product_addons'] = [
             'arguments' => ['data' => ['config' => [
-                'label' => __('Product Add-ons'), 'collapsible' => true, 'opened' => (bool)$items,
+                'label' => __('SMCstylus Tools – Product Add-ons'), 'collapsible' => true, 'opened' => (bool)$items,
                 'componentType' => \Magento\Ui\Component\Form\Fieldset::NAME, 'dataScope' => self::DATA_SCOPE_PRODUCT, 'sortOrder' => 145,
             ]]],
             'children' => ['smc_product_addons_field' => ['arguments' => ['data' => ['config' => [
