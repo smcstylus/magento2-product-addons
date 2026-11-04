@@ -48,7 +48,8 @@ class Recommendations
         $rows = $this->calculator->resolve($this->repository->rows($ids, $storeId), $storeId);
         if (!$rows) { return ['items' => [], 'issues' => []]; }
         $attributes = ['name', 'price', 'special_price', 'special_from_date', 'special_to_date',
-            'tax_class_id', 'status', 'small_image', 'url_key', 'required_options'];
+            // every image role: the theme's view.xml decides which one cart_cross_sell_products uses (Porto: thumbnail)
+            'tax_class_id', 'status', 'image', 'small_image', 'thumbnail', 'url_key', 'required_options'];
         foreach ($rows as $row) {
             $ids[] = (int)$row['addon_product_id'];
             foreach (['amount_attribute', 'fallback_attribute', 'pack_attribute', 'factor_attribute'] as $key) {

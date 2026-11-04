@@ -2,7 +2,7 @@
   "name": "smcstylus/module-product-addons",
   "description": "Configurable product add-ons and supplies for Magento 2, with calculated quantities and safe legacy import.",
   "type": "magento2-module",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "MIT",
   "require": {
     "php": "~8.1.0||~8.2.0||~8.3.0",
@@ -31,7 +31,7 @@
     "smcstylus": {
       "icon_class": "ri-shopping-basket-2-line",
       "menu_group": "catalog",
-      "release_date": "2026-11-01",
+      "release_date": "2026-11-04",
       "magento": {
         "min": "2.4.6",
         "maxTested": "2.4.6-p15"
