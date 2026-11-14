@@ -10,6 +10,7 @@
 -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="admin-1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <update handle="smc_admin_page"/>
+    <update handle="smcproductaddons_nav"/>
     <body>
         <referenceContainer name="content">
             <uiComponent name="smcproductaddons_rule_listing"/>

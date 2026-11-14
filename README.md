@@ -44,7 +44,7 @@ Many products need something else to be used: tiles need adhesive and grout, pai
 
 - Magento Open Source / Adobe Commerce 2.4.6 or later (tested up to 2.4.6-p15)
 - PHP 8.1 – 8.3 (tested on 8.1)
-- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.12.0 or later
+- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.30.5 or later
 - Magento's catalog, checkout and catalog inventory modules, which ship with Magento
 
 ## Install
