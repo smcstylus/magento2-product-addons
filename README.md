@@ -142,6 +142,7 @@ Left behind: the tables `smcstylus_product_addon_type` and `smcstylus_product_ad
 - Repository: <https://github.com/smcstylus/magento2-product-addons>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Issues: <https://github.com/smcstylus/magento2-product-addons/issues>
+- Packagist: <https://packagist.org/packages/smcstylus/module-product-addons>
 
 ## License
 
