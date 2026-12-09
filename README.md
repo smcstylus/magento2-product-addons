@@ -58,6 +58,8 @@ bin/magento setup:static-content:deploy <your locales>   # production mode
 bin/magento cache:flush
 ```
 
+**Update:** `composer update smcstylus/module-product-addons`, then `bin/magento setup:upgrade`, `setup:di:compile` and `setup:static-content:deploy` (production mode) and `cache:flush`.
+
 The storefront part is off after installation. Then:
 
 1. **SMCstylus Tools → Product Add-ons → Add-on types**: create the types you need.
