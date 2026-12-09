@@ -3,8 +3,8 @@
  * The element value is a JSON string ({"rows":[{"id":1,"enabled":true}],"added":[{"addon_id":5,"type_id":2,"store_id":0}]})
  * that stays empty until the admin changes something; the server applies it after the product is saved.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-product-addons
  */
